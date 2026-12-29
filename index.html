@@ -9,14 +9,18 @@
   <link rel="icon" href="assets/parrot.webp">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lilita-one-latin-400-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/fredoka-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="style.css?v=13-cf1d914b1b"><link rel="stylesheet" href="stories.css">
+  <link rel="stylesheet" href="style.css?v=1.0-cf1d914b1b"><link rel="stylesheet" href="stories.css">
   <link rel="stylesheet" href="living.css">
-  <script type="module" src="game.js?v=13-4cc129763e"></script>
+  <link rel="stylesheet" href="player.css?v=1.0-c608fc6a34">
+  <script type="module" src="game.js?v=1.0-a99f559dce"></script>
 </head>
 <body>
 <main>
   <header>
-    <h1 aria-label="Looking for Liam"><span id="lens"></span><span class="logo-words">Looking <span class="for">for</span> <strong>Liam</strong></span></h1>
+    <h1 aria-label="Looking for Liam"><button id="profile" disabled aria-label="Change player name and photo" aria-haspopup="dialog">
+      <span class="avatar" aria-hidden="true"><span data-icon="pencil"></span></span>
+      <span class="logo-words"><span class="lead">Looking <span class="for">for</span></span> <strong dir="auto">Liam</strong></span>
+    </button></h1>
     <button id="maps" class="bubble" aria-haspopup="dialog"><span data-icon="map"></span><span id="place">Pirate Cove</span><span data-icon="down"></span></button>
     <div class="tools">
       <button id="book" class="bubble" aria-label="Sticker book" aria-haspopup="dialog"><span data-icon="book"></span><span class="book-text">Stickers</span></button>
@@ -37,7 +41,9 @@
     <div id="navigator" hidden aria-hidden="true"><div></div></div>
     <div class="hud">
       <div class="side-tools"><button id="hint" class="bubble" aria-label="Hint"><span data-icon="bulb"></span>Hint</button>
-      <button id="again" class="bubble" aria-label="Play again" hidden><span data-icon="replay"></span>Replay</button><button id="story" aria-label="Play story" class="bubble" aria-pressed="false"></button></div>
+      <button id="again" class="bubble" aria-label="Play again" hidden><span data-icon="replay"></span>Replay</button>
+      <button id="refresh" class="bubble" aria-label="Refresh hunt" title="New hiding spots and clues" disabled><span data-icon="refresh"></span></button>
+      <button id="story" aria-label="Play story" class="bubble" aria-pressed="false"></button></div>
       <section id="tray" class="bubble" aria-label="Find these five">
         <div class="score">Find <span id="count">0 / 5</span></div>
         <div id="clues"></div><div id="taleTray" hidden></div>
