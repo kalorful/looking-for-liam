@@ -1,0 +1,99 @@
+/* Idle page details keep the ink and the foreground character in place. */
+.scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.scenery .swell{animation:water-light 6.3s ease-in-out infinite}
+.scenery g:nth-child(even) .swell{animation-delay:-3.4s}
+@keyframes water-light{0%,65%,100%{opacity:.08}30%{opacity:.86;translate:9px -2px}}
+.wingbeat{animation:wingbeat 1.3s ease-in-out infinite alternate}
+@keyframes wingbeat{to{transform:scaleY(.42)}}
+.coast{animation:coast 18s linear infinite}
+@keyframes coast{0%,55%,100%{opacity:0}8%,42%{opacity:.95}55%,100%{translate:-155px -20px}}
+.wisp,.drifting{animation:wisp 6s ease-out infinite}
+@keyframes wisp{0%{opacity:0;scale:.1}23%{opacity:.64}100%{translate:14px -56px;scale:1.4;opacity:0}}
+.scenery .snore{animation:snore 13s infinite}
+@keyframes snore{0%,43%,100%{opacity:0}15%,30%{opacity:.72}}
+.scenery .spritz{animation:spout-up 10s ease-out infinite}
+@keyframes spout-up{0%,24%,100%{opacity:0;scale:.1}9%{opacity:1;scale:1}23%{translate:0 6px;scale:1.4}}
+.scenery .windmill{animation:mill 28s linear infinite}
+@keyframes mill{to{rotate:360deg}}
+.scenery .ribbon{animation:ribbon 3s ease-in-out infinite alternate}
+@keyframes ribbon{to{rotate:-18deg}}
+.scenery .beam{animation:light-house 11s ease infinite}
+@keyframes light-house{0%,35%,100%{opacity:0;scale:.1 1}18%{opacity:.72;scale:1}}
+.scenery .flit{animation:flit 15s ease-in-out infinite}
+.scenery .late{animation-delay:-6s}
+@keyframes flit{0%,75%,100%{opacity:0}12%{translate:21px -17px;opacity:1}26%{translate:46px -5px}41%{translate:63px -24px}60%{translate:90px -10px;opacity:.85}75%,100%{translate:129px -42px}}
+.flit .wingbeat{animation-duration:.37s}
+.scenery .pool{animation:pool 3.6s ease-out infinite}
+@keyframes pool{0%{opacity:0;scale:.2}25%{opacity:.8}100%{opacity:0;scale:1.45}}
+.scenery .flow{stroke-dasharray:12 96;animation:flow 1.9s linear infinite;opacity:.5}
+@keyframes flow{to{stroke-dashoffset:-108}}
+.scenery .bulb{animation:bulb 3.1s infinite}
+@keyframes bulb{0%,28%,100%{opacity:0}12%{opacity:1}}
+.scenery .turnlights{animation:mill 19s linear infinite;opacity:.45}
+body:has(dialog[open],.halo,#glass:not([hidden])) :is(.scenery *,.visitor,.visitor *){animation-play-state:paused}
+.fork{position:absolute;z-index:2;isolation:isolate;width:234px;text-align:center;pointer-events:none;animation:arrive .38s cubic-bezier(.15,.68,.26,1.24) both;filter:drop-shadow(0 4px 3px #12304f52)}
+@keyframes arrive{from{transform:translate(var(--from-x),var(--from-y)) scale(.12);opacity:0}}
+.fork .options{display:flex;align-items:center;justify-content:space-between;position:relative;background:#fff9e8;border-radius:44px;padding:6px;border:3px solid var(--ink);box-shadow:inset 0 -4px #f3da93}
+.fork .choice,.fork .shut{pointer-events:auto;border:2px solid var(--ink);border-radius:50%;width:65px;height:65px;background:#9de7f7;box-shadow:inset 0 -4px #2881934d,0 2px var(--ink)}
+.fork .choice:nth-child(2){background:#ffda64}
+.fork .choice .toy{width:80%;height:80%}
+.fork .choice:hover .toy{rotate:-9deg;scale:1.1}
+.dot-trail{position:absolute;left:46%;top:42%;opacity:0;z-index:-1}
+.fork .host{position:absolute;left:50%;translate:-50% 0;width:80px;height:80px;animation:consider 3.7s ease-in-out infinite}
+@keyframes consider{20%{rotate:-8deg}60%{rotate:9deg}}
+.fork .friend,.visitor .friend{width:100%;height:100%}
+.fork .shut{position:absolute;right:-5px;top:-31px;background:var(--paper);width:38px;height:38px}
+.star-earned{position:absolute;left:-3px;top:-26px;font-size:34px;rotate:-12deg;filter:drop-shadow(0 2px white)}
+.fork strong{display:inline-block;position:relative;font:400 20px/1.18 var(--bold);background:var(--ink);color:#fffbe6;border-radius:18px;padding:5px 13px;margin-top:-4px}
+.fork.result{filter:drop-shadow(0 2px 1px #fffcdf) drop-shadow(0 3px 5px #183a5280);animation:curtain 3.2s both}
+@keyframes curtain{0%,87%{opacity:1}100%{opacity:0}}
+.cast{position:relative;margin:0 auto;width:92px;height:92px;animation:dance 1s ease-in-out 2}
+@keyframes dance{25%{rotate:-7deg;translate:0 -7px}65%{rotate:6deg}}
+.cast .toy{width:57%;height:57%;position:absolute;left:54%;top:35%;animation:catch-toy .85s ease-out both}
+@keyframes catch-toy{from{transform:translate(-128%,-70%) rotate(-50deg)}60%{transform:translate(-42%,-106%) rotate(14deg)}}
+.cast i,.visitor i{position:absolute;left:42%;top:46%;font-size:17px;animation:trail 1.75s ease-out infinite both;animation-delay:calc(var(--n)*.23s);z-index:-1}
+@keyframes trail{0%{opacity:0}30%{opacity:1}100%{opacity:0;transform:translate(calc(45px * (var(--n) - 2)),-49px) rotate(70deg)}}
+:is(.sunhat,.pirate) .cast .toy{left:14%;top:-19%;width:73%;height:73%;rotate:9deg}
+:is(.kite,.balloons) .cast .toy{top:-24%;left:62%}
+:is(.kite,.balloons) .cast{animation:aloft 2.6s both}
+@keyframes aloft{0%{translate:-30px 8px}35%{translate:0 -14px;rotate:9deg}75%{translate:30px -7px;rotate:-7deg}}
+:is(.fruit,.leaf) .cast .toy{animation:snack 2.4s ease both}
+@keyframes snack{0%{translate:35px -23px}32%{translate:-14px -6px}48%{translate:0 0;scale:.7}72%{translate:-14px -6px;scale:.7}100%{scale:0}}
+.rain .cast .toy{top:-31%;left:35%;animation:rainy .72s alternate infinite}
+@keyframes rainy{to{translate:10px 8px}}
+.bubbles .cast .toy{animation:soap 2.5s ease-out both}
+@keyframes soap{0%{scale:.1}30%{scale:1.3}85%{translate:-20px -55px}100%{scale:0;translate:-20px -60px}}
+.ball .cast .toy{animation:rebound .7s ease-in infinite alternate;left:80%}
+@keyframes rebound{from{translate:0 -48px;rotate:-90deg}to{translate:0 15px;rotate:30deg}}
+.drum .cast .toy{top:56%;left:24%;animation:drum .18s ease-in-out infinite alternate}
+@keyframes drum{to{rotate:-8deg;translate:0 5px}}
+:is(.rocket,.saucer) .cast .toy{width:96%;height:96%;top:31%;left:3%}
+:is(.rocket,.saucer) .cast .friend{height:75%}
+.rocket .cast{animation:blast 2.9s ease-in-out both}
+@keyframes blast{0%,35%{translate:-28px 0}68%{translate:24px -36px;rotate:8deg}100%{translate:50px -22px}}
+.saucer .cast{animation:float-round 2.4s ease-in-out infinite}
+@keyframes float-round{0%,100%{translate:-42px -13px}50%{translate:42px -30px;rotate:10deg}}
+.visitor{position:absolute;height:70px;width:70px;left:-90px;pointer-events:none;filter:drop-shadow(0 2px white) drop-shadow(0 3px 3px #13212d77);animation:visit 12s linear forwards}
+@keyframes visit{to{translate:calc(100vw + 180px) 0}}
+.visitor>div{height:100%;animation:leap-along 2.3s ease-in-out infinite}
+.visitor .toy{position:absolute;top:-25px;left:45%;width:48px;height:48px}
+.visit-5 .toy{left:0;top:22px;width:75px;height:75px}
+.visit-5 i:before{content:"";position:absolute;right:12px;top:50%;width:48px;height:3px;background:linear-gradient(90deg,transparent,#fff5a0)}
+.visit-3 .rainbow{position:absolute;right:75%;top:46%;width:89px;height:16px;background:linear-gradient(#ff686a 18%,#ffcc29 20% 38%,#86eb95 40% 60%,#79cfff 63% 79%,#b481f8 82%);mask-image:linear-gradient(90deg,transparent,black);border-radius:50%;opacity:.9}
+.visit-4>div{transform-origin:center top;animation:swing-by 2.2s ease-in-out infinite alternate}
+.visit-4>div:before{content:"";position:absolute;left:50%;bottom:85%;width:4px;height:75px;background:#6d953a;border:1px solid #32510d;border-radius:4px}
+@keyframes swing-by{from{rotate:-19deg}to{rotate:19deg}}
+.visit-2>div{animation-duration:.85s}
+.visit-0 .tail,.visit-3 .flap,.visit-5 .wave{transform-origin:center;transform-box:fill-box;animation:wave .4s infinite alternate}
+@keyframes leap-along{0%,100%{translate:0 9px;rotate:-9deg}50%{translate:0 -10px;rotate:8deg}}
+.visitor i{animation:comet 1.6s infinite both;animation-delay:calc(var(--n)*.32s)}
+@keyframes comet{0%{opacity:0}30%{opacity:1}100%{opacity:0;translate:-100px calc(var(--n)*10px - 18px);scale:.25}}
+@media(max-height:460px){
+  .fork{width:204px}
+  .fork .choice{width:55px;height:55px}
+  .fork .host,.cast{width:70px;height:70px}
+  .fork strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .visitor,.scenery,.cast i{display:none}
+}
