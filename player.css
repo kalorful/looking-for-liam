@@ -10,6 +10,13 @@ header h1{min-width:0;max-width:calc(50% - 145px)}
 #profile:hover [data-icon]{rotate:-12deg}
 #refresh{flex:none;aspect-ratio:1;height:clamp(56px,7.5vh,74px);background:#b9e7ff;box-shadow:inset 0 3px white,inset 0 -5px #65bbe9,0 var(--down) var(--ink)}
 #refresh span,#hint [data-icon],#again [data-icon]{display:grid;place-items:center}
+#hint{position:relative}
+#hint[data-left="1"]::after,#hint[data-left="0"]::after{
+  content:attr(data-left);position:absolute;top:-6px;right:-4px;display:grid;place-items:center;
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);
+  background:var(--paper);color:var(--ink);font:16px/1 var(--bold)
+}
+#hint.spent{filter:grayscale(1);opacity:.8}
 #refresh span{width:100%;height:100%}
 #refresh svg{width:55%;height:55%}
 #refresh:hover svg{rotate:20deg}
